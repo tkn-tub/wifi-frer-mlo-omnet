@@ -1,4 +1,6 @@
 //
+// Author: Doganalp Ergenc, 2026
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU Lesser General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -40,6 +42,7 @@ namespace ieee80211 {
 
 Define_Module(Ieee8021CbPortal);
 
+// Rebuilds the Ethernet frame as INET's portal does, keeping the R-TAG in front and the 802.11 priority as PCP.
 void Ieee8021CbPortal::decapsulate(Packet *packet) {
     packet->trim();
     int typeOrLength = packet->getByteLength();

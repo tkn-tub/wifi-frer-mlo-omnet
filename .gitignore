@@ -19,8 +19,15 @@
 *.txt
 *.o
 *.d
-*.sh
 CLAUDE.md
 TODO.md
-/.claude/*
 
+sync-to-repo.sh
+
+# Not part of the published model: Claude, notes, results, result processing, shell scripts
+.claude/
+notes.md
+critics.md
+/simulations/**/results/
+/result-processing/
+*.sh

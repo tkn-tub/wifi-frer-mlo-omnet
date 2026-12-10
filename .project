@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>frer-mlo</name>
+	<name>mlo_frer</name>
 	<comment></comment>
 	<projects>
 		<project>inet-4.7.0</project>

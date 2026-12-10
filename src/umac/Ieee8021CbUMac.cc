@@ -1,4 +1,6 @@
 //
+// Author: Doganalp Ergenc, 2026
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU Lesser General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -37,6 +39,7 @@ using namespace std;
 
 Register_Class(Ieee8021CbUMac);
 
+// Reads the table that maps streams to links.
 void Ieee8021CbUMac::initialize(int stage) {
     UMac::initialize(stage);
 
@@ -45,6 +48,7 @@ void Ieee8021CbUMac::initialize(int stage) {
 
 }
 
+// Updates the channel access parameters and sends a packet from the upper layer.
 void Ieee8021CbUMac::handleUpperPacket(Packet *packet) {
     //std::cout << this->getParentModule()->getName() << "." << this->getName() << "." <<  __func__ << "() logs - " << "Sent  " << packet->getName() << endl;
 
@@ -57,6 +61,7 @@ void Ieee8021CbUMac::handleUpperPacket(Packet *packet) {
     sendPacket(packet);
 }
 
+// Tells whether the packet already carries an 802.1CB R-TAG.
 bool Ieee8021CbUMac::check8021rProtocol(Packet *packet) {
     auto packetProtocolTag = packet->findTag<PacketProtocolTag>();
 
@@ -67,6 +72,7 @@ bool Ieee8021CbUMac::check8021rProtocol(Packet *packet) {
     return *packetProtocol == Protocol::ieee8021rTag;
 }
 
+// Returns the default link of a station, or the link a frame arrived on at the access point.
 NetworkInterface *Ieee8021CbUMac::getDefaultInterface(Packet *packet) {
     NetworkInterface *defaultInterface = nullptr;
     if (isStation) {
@@ -82,6 +88,7 @@ NetworkInterface *Ieee8021CbUMac::getDefaultInterface(Packet *packet) {
     return defaultInterface;
 }
 
+// Sends the packet on the link of its stream, or on the default link.
 void Ieee8021CbUMac::sendPacketToInterface(Packet *packet) {
     auto streamReq = packet->findTag<StreamReq>();
 
@@ -122,6 +129,7 @@ void Ieee8021CbUMac::sendPacketToInterface(Packet *packet) {
 
 }
 
+// Passes a packet through the 802.1CB modules first, then sends it to the links of its stream.
 void Ieee8021CbUMac::sendPacket(Packet *packet) {
 
     //std::cout << this->getParentModule()->getName() << "." << this->getName() << "." <<  __func__ << std::endl;

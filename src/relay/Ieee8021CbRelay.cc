@@ -1,4 +1,6 @@
 //
+// Author: Doganalp Ergenc, 2026
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU Lesser General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -33,6 +35,7 @@ namespace inet {
 
 Define_Module(Ieee8021CbRelay);
 
+// Relays a received frame as the 802.1D relay does, keeping the stream and sequence number indications for FRER.
 void Ieee8021CbRelay::handleLowerPacket(Packet *incomingPacket)
 {
     //std::string packetName = incomingPacket->getName();

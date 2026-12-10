@@ -1,4 +1,6 @@
 //
+// Author: Doganalp Ergenc, 2026
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU Lesser General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -13,7 +15,7 @@
 // along with this program.  If not, see http://www.gnu.org/licenses/.
 // 
 
-package frer_mlo.relay;
+package mlo_frer.relay;
 
 import inet.linklayer.ieee8021d.relay.Ieee8021dRelay;
 import inet.linklayer.contract.IMacRelayUnit;

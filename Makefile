@@ -1,13 +1,13 @@
 #
-# OMNeT++/OMNEST Makefile for $(LIB_PREFIX)mlo-frer
+# OMNeT++/OMNEST Makefile for $(LIB_PREFIX)mlo_frer
 #
 # This file was generated with the command:
-#  opp_makemake --make-so -f --deep -O out -KINET_4_7_0_PROJ=../inet-4.7.0 -KMLO_PROJ=../mlo -DINET_IMPORT -I. -I$$\(INET_4_7_0_PROJ\)/src -I$$\(MLO_PROJ\) -L$$\(INET_4_7_0_PROJ\)/src -L$$\(MLO_PROJ\) -lINET$$\(D\) -lmlo$$\(D\)
+#  opp_makemake --make-so -f --deep -o mlo_frer -O out -KINET_4_7_0_PROJ=../inet-4.7.0 -KMLO_PROJ=../mlo -DINET_IMPORT -I. -I$(INET_4_7_0_PROJ)/src -I$(MLO_PROJ) -L$(INET_4_7_0_PROJ)/src -L$(MLO_PROJ) -lINET$(D) -lmlo$(D)
 #
 
 # Name of target to be created (-o option)
 TARGET_DIR = .
-TARGET_NAME = $(LIB_PREFIX)mlo-frer$(D)
+TARGET_NAME = $(LIB_PREFIX)mlo_frer$(D)
 TARGET = $(TARGET_NAME)$(SHARED_LIB_SUFFIX)
 TARGET_FILES = $(TARGET_DIR)/$(TARGET)
 
@@ -93,8 +93,6 @@ endif
 
 #------------------------------------------------------------------------------
 # User-supplied makefile fragment(s)
--include makefrag
-
 #------------------------------------------------------------------------------
 
 # Main target
